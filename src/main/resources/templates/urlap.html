@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            margin: 20px;
+        }
+
+        .student-header {
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .field-row {
+            margin-bottom: 6px;
+        }
+
+        .label-inline {
+            display: inline-block;
+            width: 65px;
+        }
+
+        .group-block {
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 260px;
+            height: 75px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .submit-row {
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class = "student-header">Fülöp Martin - EMD87F</div>
+    <h1>Form</h1>
+
+    <form th:action="@{/process}" th:object="${formData}" method="post">
+        <div class = "field-row">
+            <label for = "name" class ="label-inline">Name:</label>
+            <input id = "name" type = "text" th:field="*{name}"/>
+        </div>
+
+
+        <div class="field-row">
+            <label for="height" class = "label-inline">Height:</label>
+            <input id="height" type="number" step="any" th:field="*{height}" />
+        </div>
+
+        <div class = "field-row">
+            <label for ="weight" class = "label-inline">Weight:</label>
+            <input id="weight" type="text" th:field="*{weight}" />
+        </div>
+
+        <div class = "field-row">
+            <label for = "city" class="label-inline"></label>
+            <select> id = "city" th:field="*{city}"
+                <option th:each="c : ${cities}" th:value="${c}" th:text="${c}" >City</option>
+            </select>
+        </div>
+
+            <div class="group-block">
+                <div>Gender:</div>
+                <label>
+                    <input type="radio" th:field="*{gender}" value="Male"/>Male
+                </label>
+                <label>
+                    <input type="radio" th:field="*{gender}" value = "Female"/>Female
+                </label>
+            </div>
+
+        <div class="group-block">
+            <div>Language:</div>
+            <div th:each="lang : ${languages}">
+                <label>
+                    <input type="checkbox" th:field="*{languages}" th:value="${lang}" />
+                    <span th:text="${lang}">Language</span>
+                </label>
+            </div>
+        </div>
+
+        <div class = "group block">
+            <label for ="comment">Comment:</label>
+            <textarea id="comment" th:field="*{comment}"></textarea>
+        </div>
+
+        <div class ="submit-row">
+            <button type ="submit">Send</button>
+        </div>
+    </form>
+</body>
+</html>

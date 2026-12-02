@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dolgozók</title>
+    <style>
+        body { font-family: "Times New Roman", Times, serif; margin: 20px; }
+        .student-header { margin-bottom: 12px; font-weight: bold; }
+        table { border-collapse: collapse; margin-top: 14px; }
+        th, td { padding: 4px 12px 4px 0; text-align: left; }
+        a { margin-right: 8px; }
+    </style>
+</head>
+<body>
+<div class="student-header">Fülöp Martin - EMD87F</div>
+
+<h1>Dolgozók</h1>
+
+<p><a th:href="@{/uj}">Új dolgozót hozzáad</a></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Név</th>
+        <th>Cím</th>
+        <th>Kor</th>
+        <th></th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="d : ${dolgozok}">
+        <td th:text="${d.id}">1</td>
+        <td th:text="${d.nev}">Tóth István</td>
+        <td th:text="${d.cim}">Debrecen</td>
+        <td th:text="${d.kor}">35</td>
+        <td><a th:href="@{/edit/{id}(id=${d.id})}">Edit</a></td>
+        <td><a th:href="@{/delete/{id}(id=${d.id})}">Delete</a></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

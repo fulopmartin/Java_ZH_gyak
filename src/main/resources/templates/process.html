@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Submitted form data</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            margin: 20px;
+        }
+        .student-header {
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+        p {
+            margin: 4px 0;
+        }
+        ul {
+            margin: 4px 0 12px 24px;
+            padding: 0;
+        }
+        .comment-block {
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="student-header">Vezetéknév Keresztnév – NEPTUN1</div>
+
+<h1>Submitted form data</h1>
+
+<p>Name: <span th:text="${formData.name}">Mark Brown</span></p>
+<p>Height: <span th:text="${formData.height}">175</span></p>
+<p>Weight: <span th:text="${formData.weight}">72.3</span></p>
+<p>City: <span th:text="${formData.city}">Madrid</span></p>
+<p>Gender: <span th:text="${formData.gender}">Male</span></p>
+
+<div>
+    <div>Language:</div>
+    <ul th:if="${formData.languages != null and !#lists.isEmpty(formData.languages)}">
+        <li th:each="lang : ${formData.languages}" th:text="${lang}">English</li>
+    </ul>
+</div>
+
+<div class="comment-block">
+    Comment: <span th:text="${formData.comment}">Engineer</span>
+</div>
+</body>
+</html>
