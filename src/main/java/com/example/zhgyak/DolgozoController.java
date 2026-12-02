@@ -19,6 +19,7 @@ public class DolgozoController {
         return "index";
     }
 
+
     @GetMapping("/uj")
     public String showUjForm(Model model) {
         model.addAttribute("dolgozo", new Dolgozo());
